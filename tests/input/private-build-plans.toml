@@ -15,11 +15,6 @@ shape = 700
 menu = 700
 css = 700
 
-[buildPlans.IosevkaCustom.widths.Condensed]
-shape = 500
-menu = 3
-css = "condensed"
-
 [buildPlans.IosevkaCustom.widths.Normal]
 shape = 600
 menu = 5

@@ -20,10 +20,10 @@ test: tests
 clean:
 	git clean -fdX
 
-README.md: bin
+README.md: src/make-subset-font-css.sh
 	echo '# make-subset-font-css' > README.md
 	echo '```' >> README.md
-	bin/make-subset-font-css --help >> README.md
+	bash src/make-subset-font-css.sh --help >> README.md
 	echo '```' >> README.md
 
 install: test

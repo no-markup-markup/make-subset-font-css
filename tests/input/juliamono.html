@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proof by weakened induction hypothesis</title>
+<meta name="author" content="Eric Johannesson, eric.johannesson@philosophy.su.se">
+<meta name="author" content="Anders Lundstedt, anders.lundstedt@philosophy.su.se">
+<style>
+
+/*========================= default css ===========================*/
+
+.doc {
+  font-family : monospace;
+  line-height : 150%;
+  width       : 80ch;
+  margin      : auto;
+}
+
+/* overriding defaults for html elements <em>, <a>, and <pre>: */
+
+.txt_unit_emph {
+  font-style      : normal;
+  text-decoration : underline;
+}
+
+.txt_unit_c_ref, .txt_unit_nte, .blk_nte_lbl {
+  text-decoration : none;
+}
+
+.vrb_line {
+  margin : 0;
+}
+
+
+
+/************* TITLE ********************/
+
+.title {
+  font-weight   : normal;
+  font-size     : 200%;
+  margin-bottom : 1rem;
+  line-height   : 130%;
+}
+
+.doc.pars .title {
+  margin-left : 6.00rem;
+}
+
+.doc.secs .title {
+  margin-left : 6.00rem;
+}
+
+.doc.chs .title {
+  font-size : 300%;
+}
+
+
+/************ AUTHORS *******************/
+
+.title + .authors {
+  margin-top : 1rem;
+}
+
+.authors {
+  margin-bottom : 1rem;
+}
+
+.author + .author {
+  margin-top : 1rem;
+}
+
+.doc.pars .authors {
+  margin-left : 6.00rem;
+}
+
+.doc.secs .authors {
+  margin-left : 6.00rem;
+}
+
+/************ DATE ******************/
+
+
+.doc.pars .date {
+  margin-left : 6.00rem;
+}
+
+.doc.secs .date {
+  margin-left : 6.00rem;
+}
+
+/************ ABSTRACT ******************/
+
+.abstract {
+  margin-bottom : 3rem;
+}
+
+* + .abstract {
+  margin-top : 2rem;
+}
+
+.doc.pars .abstract {
+  margin-left : 6.00rem;
+}
+
+.doc.secs .abstract {
+  margin-left : 6.00rem;
+}
+
+.abstract_hdr {
+  margin-top    : 0;
+  font-weight   : normal;
+  font-size     : 120%;
+  margin-bottom : 0.5rem;
+}
+
+
+/************* REFS *********************/
+
+.refs {
+  margin-top : 3rem;
+}
+
+.doc.pars .refs {
+  margin-left : 6.00rem;
+}
+
+.doc.secs .refs {
+  margin-left : 6.00rem;
+}
+
+.doc.chs .refs {
+  margin-top  : 0;
+  padding-top : 3rem;
+  border-top  : thin solid;
+}
+
+.refs_hdr {
+  margin-top  : 0;
+  font-weight : normal;
+  font-size   : 150%;
+}
+
+.doc.chs .refs_hdr {
+  font-size     : 200%;
+  margin-bottom : 3rem;
+}
+
+
+/************* DOC_MAIN *****************/
+
+* + .doc_main {
+  margin-top : 2rem;
+}
+
+/************** CH **********************/
+
+.ch {
+  padding-top    : 3rem;
+  padding-bottom : 3rem;
+  border-top     : solid;
+}
+
+.ch_lbl {
+  font-weight : normal;
+  font-size   : 200%;
+}
+
+.ch_hdr {
+  font-size   : 200%;
+  line-height : 130%;
+}
+
+.ch_hdr, .ch_lbl.hdr {
+  margin-top    : 0;
+  margin-bottom : 3rem;
+}
+
+.ch_lbl + .ch_hdr {
+  margin-top : 1rem;
+}
+
+
+/************** SEC *********************/
+
+.sec + .sec {
+  margin-top : 3rem;
+}
+
+.sec_lbl {
+  margin-top  : 0;
+  float       : left;
+  font-size   : 150%;
+  font-weight : normal;
+  line-height : 130%;
+}
+
+.sec_hdr {
+  margin-top     : 0;
+  margin-left    : 6.00rem;
+  font-size      : 150%;
+  line-height    : 130%;
+  bookmark-label : attr(bookmark) "  " content();
+}
+
+.sec.pars > .sec_lbl.hdr {
+  float : none;
+}
+
+/************** PAR *********************/
+
+.par + .par {
+  margin-top : 2rem;
+}
+
+.par_lbl {
+  margin      : 0;
+  float       : left;
+  font-weight : normal;
+  font-size   : inherit;
+}
+
+.par_tag, .par_hdr {
+  margin      : 0;
+  font-weight : bold;
+  display     : inline;
+  font-size   : inherit;
+}
+
+.par_tag.hdr, .par_hdr {
+  bookmark-label : attr(bookmark) "  " content();
+  margin-right   : 1ch;
+}
+
+.par_main {
+  margin-left : 6.00rem;
+}
+
+
+/************** BLK *********************/
+
+.blk {
+  margin : 0;
+}
+
+* + .blk {
+  margin-top : 1rem;
+}
+
+.par_hdr + .blk.txt {
+  display : inline;
+}
+
+.par_tag.hdr + .blk.txt {
+  display : inline;
+}
+
+.sec_main > .blk {
+  margin-left : 6.00rem;
+}
+
+.blk.txt {
+  hyphens     : auto;
+  white-space : pre-wrap;
+}
+
+.blk_blt_lbl {
+  float : left;
+}
+
+.blk_blt_main {
+  margin-left : 6ch;
+}
+
+.blk_itm_lbl {
+  float : left;
+}
+
+.blk_itm_main {
+  margin-left : 6ch;
+}
+
+.dsp_line_lbl {
+  float : left;
+}
+
+.dsp_line_main {
+  margin-left : 6ch;
+  white-space : pre;
+}
+
+.blk_qtn_main {
+  hyphens     : auto;
+  white-space : pre-wrap;
+  margin-left : 6ch;
+}
+
+/******** ENDNOTES/FOOTNOTES ************/
+
+.doc_endnotes_hdr, .ch_endnotes_hdr, .sec_endnotes_hdr, .par_endnotes_hdr, .abstract_endnotes_hdr, .refs_endnotes_hdr {
+  margin-top  : 0;
+  font-weight : normal;
+  font-size   : 120%;
+}
+
+.doc_endnotes, .ch_endnotes, .sec_endnotes, .par_endnotes, .abstract_endnotes, .refs_endnotes {
+  margin-top  : 2rem;
+  border-top  : thin solid;
+  padding-top : 0.5rem;
+}
+
+.sec_endnotes, .par_endnotes {
+  margin-left : 6.00rem;
+}
+
+.blk_nte_lbl {
+  float : left;
+}
+
+.blk_nte_main {
+  margin-left : 6ch;
+}
+
+/*************** BIB ********************/
+
+
+.bib_custom .blk_itm_lbl {
+  float : none;
+}
+
+
+/*************** PRINTING ***************/
+
+@media print {
+
+  html {
+    font-family : monospace;
+    font-size   : 12px;
+  }
+
+  .refs_hdr, .abstract_hdr, .ch_hdr, .ch_lbl, .sec_hdr, .sec_lbl, .par_hdr, .par_lbl, .par_tag, .blk_itm_lbl, .blk_blt_lbl, .clear {
+    break-after  : avoid-page;
+    break-inside : avoid-page;
+  }
+
+
+  .ch_main, .sec_main, .par_main, .blk_itm_main, .blk_blt_main {
+    break-before : avoid-page;
+  }
+
+
+  .blk.dsp {
+    break-inside : avoid-page;
+  }
+
+
+  .ch {
+    break-before : page;
+    border       : none;
+  }
+
+
+  .doc.chs .refs {
+    break-before : page;
+    border       : none;
+  }
+
+
+  @page {
+    size          : a4;
+    width         : 80ch;
+    margin-left   : 20mm;
+    margin-right  : 20mm;
+    margin-top    : 20mm;
+    margin-bottom : 30mm;
+
+    @top-center {
+       content : " ";
+    }
+
+    @bottom-center {
+      padding : 10mm;
+      content : counter(page) "/" counter(pages);
+    }
+  }
+}
+
+/*========================= css from file =========================*/
+
+@font-face {
+  font-family:JuliaMono;
+  src:url('JuliaMono/JuliaMono-Light.ttf');
+  font-weight:normal;
+  font-style:normal;
+}
+
+@font-face {
+  font-family:JuliaMono;
+  src:url('JuliaMono/JuliaMono-SemiBold.ttf');
+  font-weight:bold;
+  font-style:normal;
+}
+
+@font-face {
+  font-family:JuliaMono;
+  src:url('JuliaMono/JuliaMono-LightItalic.ttf');
+  font-weight:normal;
+  font-style:italic;
+}
+
+@font-face {
+  font-family:JuliaMono;
+  src:url('JuliaMono/JuliaMono-SemiBoldItalic.ttf');
+  font-weight:bold;
+  font-style:italic;
+}
+
+
+
+
+/*========================= css from file =========================*/
+
+.doc {
+  font-family: 'JuliaMono';
+}
+
+@media print {
+
+  html {
+    font-family: 'JuliaMono';
+  }
+
+}
+
+</style>
+
+</head>
+<body>
+<div class="doc secs">
+<h1 class="title">Proof by weakened induction hypothesis</h1>
+<div class="authors">
+<p class="author">Eric Johannesson, eric.johannesson@philosophy.su.se</p>
+<p class="author">Anders Lundstedt, anders.lundstedt@philosophy.su.se</p>
+</div>
+<section class="abstract">
+<h2 class="abstract_hdr">ABSTRACT</h2>
+<p class="blk txt">Sometimes, in order to a prove an arithmetical fact ∀xφ(x) by induction, straightforward induction “does not work”. Instead one “must” use a “stronger” induction hypothesis ψ(x) and prove ∀xψ(x), from which ∀xφ(x) may be derived. This is sometimes called “proof by strengthened induction hypothesis”. We show that this is an instance of a more general phenomenon which we call <em class="txt_unit_emph">proof by non-straightforward induction</em>. Cruacially, we show that there are cases where straightforward induction fails, but where proof by <em class="txt_unit_emph">incomparable</em> or even <em class="txt_unit_emph">weaker</em> induction hypothesis succeeds.</p>
+</section>
+<div class="doc_main">
+<section class="SEC sec pars" id="SEC_intro">
+<div class="sec_lbl">§ 1</div>
+<div class="clear"></div>
+<h2 class="sec_hdr" bookmark="§ 1">Introduction</h2>
+<div class="sec_main">
+<section class="par">
+<h3 class="par_lbl hdr">¶ 1.1</h3>
+<div class="clear"></div>
+<div class="par_main">
+<p class="blk txt">Sometimes, in order to a prove an arithmetical fact ∀xφ(x) by induction, straightforward induction “does not work”. Instead one “must” use a “stronger” induction hypothesis ψ(x) and prove ∀xψ(x), from which ∀xφ(x) may be derived. This is sometimes called “proof by strengthened induction hypothesis”.</p>
+</div>
+</section>
+<section class="par">
+<h3 class="par_lbl hdr">¶ 1.2</h3>
+<div class="clear"></div>
+<div class="par_main">
+<p class="blk txt">To give an example, suppose we want to prove that, for all natural numbers n, the sum of the first n odd numbers is a perfect square. Straightforward induction yields the following:</p>
+<div class="blk blt">
+<div class="blk_blt_lbl">─</div>
+<div class="clear"></div>
+<div class="blk_blt_main">
+<p class="blk txt">Base case: the sum of the first 0 odd numbers is 0, which is a perfect square.</p>
+</div>
+</div>
+<div class="blk blt">
+<div class="blk_blt_lbl">─</div>
+<div class="clear"></div>
+<div class="blk_blt_main">
+<p class="blk txt">Inductive step: if the sum of the first n odd numbers is a perfect square k², then the sum of the first n + 1 odd numbers is</p>
+<div class="blk dsp">
+<div class="dsp_line">
+<div class="dsp_line_main">1 + 3 + ... + (2n - 1) + (2n + 1) = k² + 2n + 1</div>
+</div>
+</div>
+<p class="blk txt">But it is not true that k² + 2n + 1 is a perfect square for all k and n. So we are “stuck”.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="par">
+<h3 class="par_lbl hdr">¶ 1.3</h3>
+<div class="clear"></div>
+<div class="par_main">
+<p class="blk txt">Instead, we may prove the following <em class="txt_unit_emph">more general</em> or <em class="txt_unit_emph">stronger</em> result by induction: for all natural numbers n, the sum of the first n odd numbers is n². Straightforward induction yields the following:</p>
+<div class="blk blt">
+<div class="blk_blt_lbl">─</div>
+<div class="clear"></div>
+<div class="blk_blt_main">
+<p class="blk txt">Base case: the sum of the 0 first odd numbers is 0, which is 0².</p>
+</div>
+</div>
+<div class="blk blt">
+<div class="blk_blt_lbl">─</div>
+<div class="clear"></div>
+<div class="blk_blt_main">
+<p class="blk txt">Inductive step: if the sum of the first n odd numbers is n², then the sum of the first n + 1 odd numbers is n² + 2n + 1 = (n + 1)².</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</section>
+<section class="refs">
+<h2 class="refs_hdr">REFERENCES</h2>
+<div class="ITM blk itm" id="ITM_Hetzl&amp;Wong">
+<div class="blk_itm_lbl">(a)</div>
+<div class="clear"></div>
+<div class="blk_itm_main">
+<p class="blk txt">Hetzl, S. and Wong, T. L. (2018). Some observations on the logical foundations of inductive theorem proving. Logical Methods in Computer Science, Volume 13, Issue 4.</p>
+</div>
+</div>
+</section>
+</div>
+</body>
+</html>
